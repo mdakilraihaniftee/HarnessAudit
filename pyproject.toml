@@ -20,6 +20,10 @@ dependencies = [
     "ruff==0.16.8",
     # vendored ClawTeam (editable path source, see [tool.uv.sources])
     "clawteam",
+    # numerical/statistical analysis and figures (Phase 2B; CPU only)
+    "numpy==2.4.6",
+    "scipy==1.17.1",
+    "matplotlib==3.11.2",
 ]
 
 [project.scripts]

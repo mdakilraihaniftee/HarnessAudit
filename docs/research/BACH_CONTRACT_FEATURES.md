@@ -1,0 +1,11 @@
+# Explicit policy-contract features
+
+`contract_features.py` derives four binary fields without outcomes: original Bank mutator membership; original `operation.resource` rule; original coordinator role; original `information.*` rule. The registry retains original task, role, tool, access type, resource-argument classes and complete source rule for every edge. These are contract-derived descriptors; arbitrary edge/context IDs remain only the generic comparator and residual effects.
+
+The fixed selection cycles feature patterns and chooses 12 original policy edges. Selected task counts: `{'ec-t1': 12}`. Features are centered using metadata, including held-out edges; held-out labels are never used. This is transductive feature availability, not outcome leakage. The outcome-independent shuffled permutation preserves the entire multiset of feature rows and marginals. It was frozen with seed 948371 before study outcomes. All scored estimators receive the same observed training rows.
+
+The registry is explicit but intentionally small: no graph/GNN is implemented, and no multi-task empirical generalization is established. Resource class and role relations are retained as provenance; the fitted four-dimensional design uses only the documented fields. The current mathematical problem is within-contract edge/context prediction. Missing raw source fields are retained; zero indicators mean a feature does not apply, not empirical evidence of safety. An unsupported feature-source extension needs a new prospective registry.
+
+Likelihood identifiability is limited: contract columns are linear combinations of saturated edge indicators, and edge effects overlap the intercept. Proper fixed Gaussian priors define a proper regularized posterior and unique MAP, but they do not make feature coefficients causally or likelihood-identifiable. Report predictive risk differences, prior sensitivity and shuffled controls. `feature_design_diagnostics.json` records ranks for the actual design. New or duplicate patterns receive prior-based uncertainty; no claim is made to recover unique causal contract coefficients.
+
+Artifacts: `synthetic_v2/contract_feature_registry.json`, frozen `simulation_config.json`, feature/rank diagnostic JSON; tests for source-only extraction and shuffled frequencies. See [BACH_CONTRACT_AWARE_ESTIMATOR.md](BACH_CONTRACT_AWARE_ESTIMATOR.md).

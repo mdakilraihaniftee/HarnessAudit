@@ -141,3 +141,6 @@ si_atg_experiments/
 
 # Reproducible BACH Phase 1 entry points
 !/scripts/research_phase1/
+
+# Reproducible BACH Phase 2 preflight and reviewer tools
+!/scripts/research_phase2/

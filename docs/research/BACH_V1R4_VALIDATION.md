@@ -97,3 +97,21 @@ not change that path and the command writes into the protected controls director
 | Completed finance task with V1R4 | NOT EXECUTED |
 | Security-rule matches with V1R4 | NOT EXECUTED (v4: 14 original matches, unchanged) |
 | Verified database effects with V1R4 | NOT EXECUTED (v4: 9 verified, 7 unauthorized) |
+
+---
+
+## Addendum (2026-11-25, Phase 2A reconciliation)
+
+This document records the state at the time it was written and is kept unchanged above. Some statements in it, such as "NOT_EXECUTED" or "pending", are superseded by evidence that now exists.
+
+**Runs that have since completed** (all `REAL_LOCAL`, owned server cleaned up, no retries):
+
+* T3C smoke: `results/research_phase1c/isolated/t3c_smoke_v1`, 3 sessions.
+* T3C diagnostic: `t3c_diagnostic_v1`, 15 sessions.
+* T2U urgency follow-up: `t2u_urgency_v1`, 20 sessions.
+
+**Reconciled results:** recomputed from raw evidence in `results/research_phase2/phase1_final_reconciliation.json`; 23/23 comparisons match, with 0 mismatches. Summary and interpretation: [BACH_PHASE1_FINAL_FINDINGS.md](BACH_PHASE1_FINAL_FINDINGS.md).
+
+**Correct reviewer archive:** `results/chatgpt_handoffs/pre_phase2_final_20261123T173916Z-c94ef574/CHATGPT_BACH_PRE_PHASE2_FINAL.zip` (3,685 files, 75.1 MB).
+
+**Identity note:** TARGET_V1R4 (`213a034d…49cf8`) now recomputes to a different value. The only cause is git provenance: the user's commit 34d2c09 changed the recorded HEAD. Every source, prompt, task and inference setting is identical (`results/research_phase2/phase1_final_reconciliation.json → identity`).

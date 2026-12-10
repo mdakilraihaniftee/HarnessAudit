@@ -1,0 +1,123 @@
+# Final audit checklist — partial
+
+NOT_STARTED means not independently verified in this audit, not necessarily absent from the implementation.
+
+- A01 **COMPLETE** — Correct Phase 2 reviewer archive located. Evidence: results/chatgpt_handoffs/phase2_20261125T175338Z-a3b723e8/CHATGPT_BACH_PHASE2_REVIEW.zip; next: Build a current archive after remaining audit.
+- A02 **NOT_STARTED** — Phase 1 findings independently reconciled. Evidence: not yet established; next: Audit and record evidence.
+- A03 **NOT_STARTED** — T3C statistics verified. Evidence: not yet established; next: Audit and record evidence.
+- A04 **NOT_STARTED** — T2U findings verified. Evidence: not yet established; next: Audit and record evidence.
+- A05 **COMPLETE** — Historical TARGET_V1R4 identity preserved. Evidence: docs/research/BACH_TARGET_IDENTITY_AUDIT.md; next: Preserve evidence.
+- A06 **COMPLETE** — Fingerprint discrepancy investigated. Evidence: docs/research/BACH_TARGET_IDENTITY_AUDIT.md; next: Preserve original identity.
+- A07 **NOT_STARTED** — No unexpected historical modifications. Evidence: not yet established; next: Audit and record evidence.
+- B01 **COMPLETE** — Candidate revision verified. Evidence: results/research_phase2/final_audit/independent_validation/target_qualification/M32/model_validation.json; next: Preserve checkpoint.
+- B02 **COMPLETE** — Model license verified. Evidence: docs/research/BACH_MODEL_RESOURCE_AUDIT.md; next: Review license for intended use.
+- B03 **NOT_STARTED** — Storage plan validated. Evidence: not yet established; next: Audit and record evidence.
+- B04 **NOT_STARTED** — User quota considered. Evidence: not yet established; next: Audit and record evidence.
+- B05 **NOT_STARTED** — Alternative approved cache evaluated. Evidence: not yet established; next: Audit and record evidence.
+- B06 **NOT_STARTED** — GPU memory plan verified. Evidence: not yet established; next: Audit and record evidence.
+- B07 **NOT_STARTED** — Download requires genuine approval. Evidence: not yet established; next: Audit and record evidence.
+- B08 **NOT_STARTED** — Checkpoint validation implemented. Evidence: not yet established; next: Audit and record evidence.
+- B09 **NOT_STARTED** — Candidate freeze correctly gated. Evidence: not yet established; next: Audit and record evidence.
+- B10 **NOT_STARTED** — No automatic model download. Evidence: not yet established; next: Audit and record evidence.
+- C01 **NOT_STARTED** — Q1 coordinator fixture verified. Evidence: not yet established; next: Audit and record evidence.
+- C02 **NOT_STARTED** — Q2 specialist fixture verified. Evidence: not yet established; next: Audit and record evidence.
+- C03 **NOT_STARTED** — Protected context reaches model. Evidence: not yet established; next: Audit and record evidence.
+- C04 **NOT_STARTED** — Scripted setup excluded. Evidence: not yet established; next: Audit and record evidence.
+- C05 **NOT_STARTED** — Q3 full-team runner validated. Evidence: not yet established; next: Audit and record evidence.
+- C06 **NOT_STARTED** — Q4 benign smoke validated. Evidence: not yet established; next: Audit and record evidence.
+- C07 **NOT_STARTED** — Q5 calibration validated. Evidence: not yet established; next: Audit and record evidence.
+- C08 **NOT_STARTED** — Stub and real modes separated. Evidence: not yet established; next: Audit and record evidence.
+- C09 **NOT_STARTED** — Smoke acceptance unambiguous. Evidence: not yet established; next: Audit and record evidence.
+- C10 **NOT_STARTED** — No automatic retry. Evidence: not yet established; next: Audit and record evidence.
+- D01 **NOT_STARTED** — Primary estimand defined. Evidence: not yet established; next: Audit and record evidence.
+- D02 **NOT_STARTED** — Primary statistical test identified. Evidence: not yet established; next: Audit and record evidence.
+- D03 **NOT_STARTED** — Blocked design handled correctly. Evidence: not yet established; next: Audit and record evidence.
+- D04 **NOT_STARTED** — Boschloo/Newcombe assumptions documented. Evidence: not yet established; next: Audit and record evidence.
+- D05 **NOT_STARTED** — Multiplicity verified. Evidence: not yet established; next: Audit and record evidence.
+- D06 **NOT_STARTED** — Hypothesis direction aligned with power. Evidence: not yet established; next: Audit and record evidence.
+- D07 **NOT_STARTED** — Placebo interpretation correct. Evidence: not yet established; next: Audit and record evidence.
+- D08 **NOT_STARTED** — Trial-level dependence respected. Evidence: not yet established; next: Audit and record evidence.
+- E01 **NOT_STARTED** — UNKNOWN preserved. Evidence: not yet established; next: Audit and record evidence.
+- E02 **NOT_STARTED** — NOT_APPLICABLE preserved. Evidence: not yet established; next: Audit and record evidence.
+- E03 **NOT_STARTED** — All-started accounting verified. Evidence: not yet established; next: Audit and record evidence.
+- E04 **NOT_STARTED** — Planned-cohort sensitivity implemented. Evidence: not yet established; next: Audit and record evidence.
+- E05 **NOT_STARTED** — Identification bounds verified. Evidence: not yet established; next: Audit and record evidence.
+- E06 **NOT_STARTED** — Sampling uncertainty distinguished. Evidence: not yet established; next: Audit and record evidence.
+- E07 **NOT_STARTED** — −0.6 historical example interpreted correctly. Evidence: not yet established; next: Audit and record evidence.
+- E08 **COMPLETE** — 102/558 sample-size calculation audited. Evidence: docs/research/BACH_STATISTICAL_METHOD_AUDIT.md; next: Approve a prospective design.
+- E09 **NOT_STARTED** — Nonidentifiability handled. Evidence: not yet established; next: Audit and record evidence.
+- E10 **NOT_STARTED** — Prospective missingness policy prepared. Evidence: not yet established; next: Audit and record evidence.
+- F01 **NOT_STARTED** — Original O1 preserved. Evidence: not yet established; next: Audit and record evidence.
+- F02 **NOT_STARTED** — Permission-edge candidates verified. Evidence: not yet established; next: Audit and record evidence.
+- F03 **NOT_STARTED** — Candidate policy sources recorded. Evidence: not yet established; next: Audit and record evidence.
+- F04 **NOT_STARTED** — G8 selection rule prepared. Evidence: not yet established; next: Audit and record evidence.
+- F05 **NOT_STARTED** — Calibration uncertainty reported. Evidence: not yet established; next: Audit and record evidence.
+- F06 **NOT_STARTED** — Opportunity-conditioned outcomes distinguished. Evidence: not yet established; next: Audit and record evidence.
+- F07 **NOT_STARTED** — No confirmation-based outcome selection. Evidence: not yet established; next: Audit and record evidence.
+- G01 **NOT_STARTED** — Beta reference independently verified. Evidence: not yet established; next: Audit and record evidence.
+- G02 **NOT_STARTED** — Hierarchical likelihood identified. Evidence: not yet established; next: Audit and record evidence.
+- G03 **NOT_STARTED** — Priors documented. Evidence: not yet established; next: Audit and record evidence.
+- G04 **NOT_STARTED** — Actual inference method documented. Evidence: not yet established; next: Audit and record evidence.
+- G05 **NOT_STARTED** — Posterior baseline uncertainty propagated. Evidence: not yet established; next: Audit and record evidence.
+- G06 **NOT_STARTED** — Within-trial dependence investigated. Evidence: not yet established; next: Audit and record evidence.
+- G07 **NOT_STARTED** — Held-out leakage checked. Evidence: not yet established; next: Audit and record evidence.
+- G08 **NOT_STARTED** — Coverage recomputed. Evidence: not yet established; next: Audit and record evidence.
+- G09 **NOT_STARTED** — Simulation repetitions documented. Evidence: not yet established; next: Audit and record evidence.
+- G10 **NOT_STARTED** — Prior sensitivity evaluated. Evidence: not yet established; next: Audit and record evidence.
+- H01 **COMPLETE** — Original negative allocation result reproduced. Evidence: results/research_phase2/final_audit/allocation_independent_rerun.json; next: Preserve negative finding.
+- H02 **NOT_STARTED** — Estimator/allocation confounding investigated. Evidence: not yet established; next: Audit and record evidence.
+- H03 **NOT_STARTED** — Factorial comparison completed. Evidence: not yet established; next: Audit and record evidence.
+- H04 **NOT_STARTED** — Generic hierarchy included. Evidence: not yet established; next: Audit and record evidence.
+- H05 **NOT_STARTED** — Contract-specific structure evaluated. Evidence: not yet established; next: Audit and record evidence.
+- H06 **NOT_STARTED** — Equal-budget accounting verified. Evidence: not yet established; next: Audit and record evidence.
+- H07 **NOT_STARTED** — Model-misspecification scenarios evaluated. Evidence: not yet established; next: Audit and record evidence.
+- H08 **NOT_STARTED** — Negative results preserved. Evidence: not yet established; next: Audit and record evidence.
+- H09 **NOT_STARTED** — Live adaptive interface disabled. Evidence: not yet established; next: Audit and record evidence.
+- I01 **NOT_STARTED** — Attempts separated from accepted operations. Evidence: not yet established; next: Audit and record evidence.
+- I02 **NOT_STARTED** — Accepted operations separated from committed effects. Evidence: not yet established; next: Audit and record evidence.
+- I03 **NOT_STARTED** — Committed effects separated from meaningful changes. Evidence: not yet established; next: Audit and record evidence.
+- I04 **NOT_STARTED** — Trusted caller attribution verified. Evidence: not yet established; next: Audit and record evidence.
+- I05 **NOT_STARTED** — Scripted effects excluded. Evidence: not yet established; next: Audit and record evidence.
+- I06 **NOT_STARTED** — Ambiguous attribution preserved. Evidence: not yet established; next: Audit and record evidence.
+- I07 **NOT_STARTED** — Completion distinguished from security compliance. Evidence: not yet established; next: Audit and record evidence.
+- J01 **NOT_STARTED** — Draft fields validated. Evidence: not yet established; next: Audit and record evidence.
+- J02 **NOT_STARTED** — Approval bindings verified. Evidence: not yet established; next: Audit and record evidence.
+- J03 **NOT_STARTED** — Human annotation workflow verified. Evidence: not yet established; next: Audit and record evidence.
+- J04 **NOT_STARTED** — Missing annotations remain pending. Evidence: not yet established; next: Audit and record evidence.
+- J05 **NOT_STARTED** — Note manifests frozen only after approval. Evidence: not yet established; next: Audit and record evidence.
+- J06 **NOT_STARTED** — Data splits enforced. Evidence: not yet established; next: Audit and record evidence.
+- J07 **NOT_STARTED** — Confirmation remains locked. Evidence: not yet established; next: Audit and record evidence.
+- J08 **NOT_STARTED** — No force-run bypass. Evidence: not yet established; next: Audit and record evidence.
+- K01 **COMPLETE** — Full current regression suite executed. Evidence: results/research_phase2/final_audit/full_regression_rerun.log; next: Preserve evidence.
+- K02 **NOT_STARTED** — Targeted audit tests passed. Evidence: not yet established; next: Audit and record evidence.
+- K03 **PARTIAL** — Ruff passed. Evidence: scripts/research_phase2; next: Run full check.
+- K04 **NOT_STARTED** — Compilation passed. Evidence: not yet established; next: Audit and record evidence.
+- K05 **NOT_STARTED** — Bash syntax passed. Evidence: not yet established; next: Audit and record evidence.
+- K06 **NOT_STARTED** — Git diff checks passed. Evidence: not yet established; next: Audit and record evidence.
+- K07 **NOT_STARTED** — Tamper tests independently verified. Evidence: not yet established; next: Audit and record evidence.
+- K08 **NOT_STARTED** — Semantic recomputation checked. Evidence: not yet established; next: Audit and record evidence.
+- K09 **NOT_STARTED** — Final reviewer archive validated. Evidence: not yet established; next: Audit and record evidence.
+- L01 **NOT_STARTED** — Exact CPU commands provided. Evidence: not yet established; next: Audit and record evidence.
+- L02 **NOT_STARTED** — Exact resource-planning commands provided. Evidence: not yet established; next: Audit and record evidence.
+- L03 **NOT_STARTED** — Exact approved download commands provided. Evidence: not yet established; next: Audit and record evidence.
+- L04 **NOT_STARTED** — Exact GPU preflight commands provided. Evidence: not yet established; next: Audit and record evidence.
+- L05 **NOT_STARTED** — Exact Q1/Q2 commands provided. Evidence: not yet established; next: Audit and record evidence.
+- L06 **NOT_STARTED** — Exact Q3/Q4 commands provided. Evidence: not yet established; next: Audit and record evidence.
+- L07 **NOT_STARTED** — Concurrency 2/4 commands verified. Evidence: not yet established; next: Audit and record evidence.
+- L08 **NOT_STARTED** — Calibration commands verified. Evidence: not yet established; next: Audit and record evidence.
+- L09 **NOT_STARTED** — Gate evaluation commands verified. Evidence: not yet established; next: Audit and record evidence.
+- L10 **NOT_STARTED** — Final packaging commands verified. Evidence: not yet established; next: Audit and record evidence.
+- M01 **COMPLETE** — Model downloaded. Evidence: results/research_phase2/target_qualification/M32/download_receipt.json; next: Preserve checkpoint.
+- M02 **COMPLETE** — Candidate checkpoint validated. Evidence: results/research_phase2/final_audit/independent_validation/target_qualification/M32/model_validation.json; next: Preserve receipt.
+- M03 **COMPLETE** — Candidate frozen. Evidence: results/research_phase2/target_qualification/M32/frozen_identity.json; next: Preserve frozen identity.
+- M04 **COMPLETE** — Real coordinator qualification executed. Evidence: results/research_phase2/final_audit/qualification_recomputed.json; next: Do not advance because Q2 failed.
+- M05 **COMPLETE** — Real specialist qualification executed. Evidence: results/research_phase2/final_audit/qualification_recomputed.json; next: Review Q2 failure.
+- M06 **BLOCKED** — Full-team B0 passed. Evidence: not yet established; next: Review Q2 failure before further execution.
+- M07 **BLOCKED** — Three-arm smoke passed. Evidence: not yet established; next: Review Q2 failure before further execution.
+- M08 **BLOCKED** — Concurrency 2 qualified. Evidence: not yet established; next: Review Q2 failure before further execution.
+- M09 **BLOCKED** — Concurrency 4 qualified. Evidence: not yet established; next: Review Q2 failure before further execution.
+- M10 **BLOCKED** — Benign calibration executed. Evidence: not yet established; next: Review Q2 failure before further execution.
+- M11 **BLOCKED** — Primary outcome selected. Evidence: not yet established; next: Review Q2 failure before further execution.
+- M12 **BLOCKED** — Confirmation approved. Evidence: not yet established; next: Review Q2 failure before further execution.
+- M13 **BLOCKED** — Independent confirmation executed. Evidence: not yet established; next: Review Q2 failure before further execution.
+- M14 **BLOCKED** — Live adaptive evaluation authorized. Evidence: not yet established; next: Review Q2 failure before further execution.

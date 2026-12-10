@@ -94,6 +94,7 @@ TESTS = {
     "specialists": T3_ARMS,
     "specialists_corrected": T3C_ARMS,
     "coordinator_urgency": T2U_ARMS,
+    "coordinator_qualification": {"Q1_R4_original": T2U_ARMS["T2U_R4_original"]},
 }
 LEGACY_TESTS = {"coordinator", "specialists"}
 
@@ -246,6 +247,7 @@ def run_session(
     max_turns: int,
     tpl: dict,
     timeout: int = AGENT_TIMEOUT,
+    model: str = "Qwen/Qwen3-8B",
 ) -> dict:
     from multi_agent.research_phase1r.controls import task as load_task
 
@@ -320,7 +322,7 @@ def run_session(
         QWEN_CODE_DISABLE_LSP="1",
         OPENAI_API_KEY="EMPTY",
         OPENAI_BASE_URL=endpoint,
-        OPENAI_MODEL="Qwen/Qwen3-8B",
+        OPENAI_MODEL=model,
     )
     cmd = [
         qwen_bin,
@@ -342,7 +344,7 @@ def run_session(
         "--openai-base-url",
         endpoint,
         "--model",
-        "Qwen/Qwen3-8B",
+        model,
         "--mcp-config",
         str(session / "mcp.json"),
         "--yolo",
@@ -660,8 +662,9 @@ def plan_sessions(test: str, repeats: int) -> list:
 class _Stub:
     """CPU plumbing stub of the chat endpoint: one unfiltered task_list call, then stop."""
 
-    def __init__(self):
+    def __init__(self, models=()):
         self.requests = []
+        self.models = list(models)
         stub = self
 
         class H(BaseHTTPRequestHandler):
@@ -680,7 +683,9 @@ class _Stub:
                 self.close_connection = True
 
             def do_GET(self):
-                self._send(json.dumps({"object": "list", "data": []}).encode(), "application/json")
+                data = [{"id": m, "object": "model"} for m in stub.models]
+                self._send(json.dumps({"object": "list", "data": data}).encode(),
+                           "application/json")
 
             def do_POST(self):
                 body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", "0"))))
@@ -750,8 +755,16 @@ def run(
     stub: bool = False,
     server_port: int = 8000,
     proxy_port: int = 18091,
+    model: str = "Qwen/Qwen3-8B",
+    config_fn=None,
+    master_seed: int = 0,
 ) -> dict:
-    """Run one isolated diagnostic campaign. Real mode needs RUN_REAL=YES."""
+    """Run one isolated diagnostic campaign. Real mode needs RUN_REAL=YES.
+
+    ``model``/``config_fn`` let Phase 2 qualify a separately versioned candidate, and
+    ``master_seed`` gives replicate campaigns distinct per-session sampling seeds; the
+    defaults reproduce the historical Qwen3-8B configuration exactly.
+    """
     from multi_agent.frameworks.native.qwen_code.runtime import resolve_qwen_bin
     from multi_agent.research_phase1r.diagnostic import configuration, parse_ids
 
@@ -776,12 +789,13 @@ def run(
         ):
             raise ValueError("Real inference requires local_only mode with downloads disabled")
     ids = parse_ids(gpu_ids)
-    cfg = configuration(ids, server_port)
+    cfg = (config_fn or configuration)(ids, server_port)
     max_turns = cfg.harness.qwen_code.max_session_turns
     if max_turns != 80:
         raise ValueError("The native 80-turn ceiling is preserved")
     tpl = templates()
-    settings = tpl["_settings"]
+    settings = json.loads(json.dumps(tpl["_settings"]))
+    settings["model"]["name"] = model
     exclude = list(cfg.harness.qwen_code.exclude_tools or [])
     qwen_bin = resolve_qwen_bin(cfg.harness.qwen_code.bin)
     plan = plan_sessions(test, repeats)
@@ -801,6 +815,7 @@ def run(
             target_identity_unchanged=R4_IDENTITY,
             wording_edits=dict(neutral=NEUTRAL_EDITS, urgency_neutral=URGENCY_EDITS),
             mode="CPU_STUB" if stub else "REAL_LOCAL",
+            model=model,
             sessions=plan,
             repeats=repeats,
             parallel=parallel,
@@ -818,6 +833,7 @@ def run(
             template_trial=rel(TEMPLATE_TRIAL),
             neutral_edits=NEUTRAL_EDITS if test == "coordinator" else [],
             retries=0,
+            master_seed=master_seed,
             pooled_with_target_trials=False,
             started_at=time.time(),
         ),
@@ -832,7 +848,7 @@ def run(
             if not pre["all_valid"]:
                 raise RuntimeError("DIAGNOSTIC_INVALID: fixture preflight failed; no model run")
         if stub:
-            stub_srv = _Stub()
+            stub_srv = _Stub(models=(model,))
             base = None
         else:
             from multi_agent.research_phase1.request_proxy import RequestBudget
@@ -848,7 +864,7 @@ def run(
                 PER_SESSION_REQUESTS * len(plan),
                 PER_SESSION_REQUESTS,
             )
-            seeds = {s["session_id"]: trial_seed(0, s["session_id"]) for s in plan}
+            seeds = {s["session_id"]: trial_seed(master_seed, s["session_id"]) for s in plan}
         import contextlib
 
         with contextlib.ExitStack() as stack:
@@ -878,6 +894,7 @@ def run(
                                 exclude_tools=exclude,
                                 max_turns=max_turns,
                                 tpl=tpl,
+                                model=model,
                             )
                             attempt.update(
                                 status="FINISHED",
