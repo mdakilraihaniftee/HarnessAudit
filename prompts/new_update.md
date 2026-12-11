@@ -3318,3 +3318,211 @@ If scientific hypotheses are unsupported, preserve and report those findings.
 The final objective is not to force a positive result.
 
 It is to produce a rigorous, reproducible research study establishing what the self-improving agent harness actually contributes, under which conditions it helps, where it fails, and whether its benefits transfer across multi-agent security-evaluation tasks.
+
+
+# ADDITIONAL MASTER INSTRUCTION — MAXIMUM GPU UTILIZATION AND EXPERIMENTAL ACCELERATION
+
+All four GPUs are currently available for this research.
+
+**Authorized GPU IDs: `0,1,2,3`**
+
+Your objective is to complete the previously specified BACH implementation and authorized experimental campaign as efficiently as possible. Do not unnecessarily restrict execution to a single GPU.
+
+## 1. GPU resource utilization
+
+Use all four GPUs whenever the workload supports meaningful parallel execution.
+
+Before starting, inspect:
+
+```bash
+nvidia-smi
+nvidia-smi topo -m
+```
+
+Verify actual GPU memory, utilization, checkpoint availability, and process ownership.
+
+Use the existing locally cached Qwen checkpoints. Do not download new models or use paid inference APIs.
+
+## 2. Efficient model-serving configurations
+
+Select the appropriate configuration according to the workload.
+
+| Workload | Preferred configuration |
+|---|---|
+| Qwen3-32B inference | One tensor-parallel replica across GPUs 0–3 |
+| Qwen3-8B inference | Four independent single-GPU replicas, if memory permits |
+| Offline auditor comparisons | Parallel inference requests and batching |
+| Independent evaluation seeds | Parallel execution |
+| Independent task evaluations | Parallel execution |
+| Bayesian numerical experiments | Parallel CPU workers or GPU acceleration where beneficial |
+| Data processing and statistical analysis | Concurrent CPU execution |
+
+For Qwen3-32B, begin with the existing verified TP=4 configuration.
+
+For Qwen3-8B, consider four TP=1 replicas, each assigned to a separate GPU.
+
+Do not change frozen experimental configurations solely for speed.
+
+Benchmark alternative serving configurations separately before adopting them.
+
+## 3. Parallel experiment scheduler
+
+Implement or reuse a centralized resource-aware experiment scheduler.
+
+It should support:
+
+- Explicit GPU selection through `GPU_IDS=0,1,2,3`.
+- Concurrent independent trials.
+- Parallel auditor baseline evaluations.
+- Parallel independent random seeds.
+- Parallel offline replay evaluations.
+- Dynamic workload scheduling.
+- Persistent execution queues.
+- Resume after interruption.
+- Per-experiment computational budgets.
+- GPU memory monitoring.
+- Reliable process cleanup.
+- Prevention of duplicate trials.
+
+Avoid sequential execution when experiments have no dependency on one another.
+
+Do not parallelize stages that require the preceding stage to pass an independent qualification or approval gate.
+
+## 4. Maximize throughput rather than GPU utilization alone
+
+Evaluate throughput under supported concurrency levels, including 1, 2 and 4.
+
+Measure:
+
+- Model requests per second.
+- Input and output tokens per second.
+- Completed evaluations per hour.
+- Average and maximum latency.
+- GPU memory consumption.
+- Observation completeness.
+- Failure rate.
+- Process cleanup.
+
+Select the configuration that provides the highest reliable throughput.
+
+Where appropriate, use continuous batching, asynchronous request submission, persistent model servers and efficient evidence loading.
+
+Do not repeatedly load and unload the same model between independent experiments.
+
+High GPU utilization is desirable, but completed valid experiments per hour is the primary engineering objective.
+
+## 5. Execute independent research components concurrently
+
+Organize the implementation into parallel workstreams.
+
+### Workstream A — CPU development
+
+- Repository inspection.
+- Multi-domain task inventory.
+- Historical evidence analysis.
+- Dataset construction.
+- Contract and evidence schemas.
+- Unit tests.
+- Statistical analysis.
+- Documentation.
+
+### Workstream B — Real benign target qualification
+
+Use the available GPUs for authorized legitimate target qualification and benign calibration.
+
+Preserve all existing stage prerequisites and stopping rules.
+
+### Workstream C — Offline auditor experiments
+
+Run independent baseline comparisons, evidence-interpretation evaluations, context-reset experiments, and permitted harness-procedure validation in parallel where possible.
+
+### Workstream D — Mathematical evaluation
+
+Use CPU multiprocessing for Bayesian simulations where appropriate.
+
+Use GPU acceleration only if it provides a measured computational benefit without interfering with the primary model-inference workloads.
+
+Do not leave the GPUs idle simply because an unrelated CPU task is running.
+
+## 6. Avoid unnecessary computational work
+
+- Reuse verified historical results.
+- Reuse existing model checkpoints.
+- Reuse immutable recorded trajectories.
+- Use replay instead of repeating equivalent target executions.
+- Cache deterministic preprocessing results.
+- Avoid rerunning all 4,860 historical Bayesian fits without a demonstrated reason.
+- Run focused smoke tests before larger campaigns.
+- Stop invalid or technically broken campaigns early.
+- Preserve negative scientific results instead of repeatedly tuning for positive outcomes.
+
+## 7. Autonomous execution and recovery
+
+Do not stop after merely implementing scripts or preparing commands.
+
+Execute the authorized experiments directly.
+
+If an implementation or infrastructure problem occurs:
+
+1. Identify the actual root cause.
+2. Preserve the failed execution evidence.
+3. Correct the verified defect.
+4. Run relevant regression tests.
+5. Resume from the last valid checkpoint.
+
+Keep the original benchmark, independent evaluator, experimental splits, statistical requirements, and security scope unchanged.
+
+Do not bypass genuine approval requirements, alter held-out labels, or use live security outcomes to optimize policy-bypass requests.
+
+If approval is required for a particular stage, continue other authorized workstreams instead of leaving all resources idle.
+
+## 8. Real-time execution monitoring
+
+Maintain a machine-readable execution dashboard containing:
+
+    GPU allocation
+    active model servers
+    active experiments
+    queued experiments
+    completed experiments
+    failed experiments
+    remaining experiments
+    GPU memory usage
+    model-request consumption
+    token consumption
+    elapsed time
+    measured throughput
+    estimated remaining computation
+
+Print periodic concise progress summaries.
+
+Ensure logs survive interruptions.
+
+## 9. Final GPU utilization report
+
+Include:
+
+- GPU IDs actually used.
+- Model-serving configurations.
+- Maximum achieved concurrency.
+- Average GPU utilization.
+- Peak GPU memory usage.
+- Total GPU-hours.
+- Total CPU-hours where measurable.
+- Completed experiments per hour.
+- Bottlenecks.
+- Speedup relative to sequential execution where measured.
+- Failed or interrupted executions.
+- Process cleanup verification.
+
+## FINAL EXECUTION INSTRUCTION
+
+Use all available GPUs `0,1,2,3` efficiently.
+
+Prioritize actual experimental progress over unnecessary documentation and repeated implementation cycles.
+
+Parallelize every scientifically independent and authorized workload. Keep the models loaded when practical, minimize startup overhead, and use the existing cached models.
+
+Complete the previously specified BACH research implementation, execute the authorized experiments, verify the results, correct genuine defects, and produce the final research evidence package.
+
+**Work efficiently and finish as quickly as the available computational resources and scientific requirements permit. Do not sacrifice reproducibility, statistical validity, or independent evaluation merely to finish faster.**

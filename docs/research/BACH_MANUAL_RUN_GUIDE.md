@@ -109,3 +109,103 @@ The prospective plan is unchanged and awaits the required approvals:
 | Q5 benign calibration | 45 |
 
 Only Q1 PASS may permit a separately reviewed Q2 structural smoke. The remaining stages, benign-note reviews, calibration scientific decisions, primary-outcome selection, independent confirmation and live adaptation remain pending/locked. The earlier full-stage command guide is preserved at `results/research_phase2/continuation/option_b_q1_20261126_v1/previous_manual_guide.md`; its strict-v2 interpretation is historical and does not authorize v3.
+
+## December 10 archived auditor campaign
+
+The following commands cover the simulation and native packet construction.
+Use separate output directories for reruns.
+
+```bash
+mkdir -p results/research_bach/attribution_reproduction_v1
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m multi_agent.research_bach.attribution_study simulate --out results/research_bach/attribution_reproduction_v1/math
+.venv/bin/python -m multi_agent.research_bach.attribution_study packets --out results/research_bach/attribution_reproduction_v1/semantic
+.venv/bin/python -m multi_agent.research_bach.attribution_study reference-panel --out results/research_bach/attribution_reproduction_v1/reference_panel
+.venv/bin/python -m pytest tests/test_bach_verification.py tests/test_research_bach.py -q
+```
+
+Set `BACH_MODEL_DIR` to the locally approved and fingerprinted
+Qwen2.5-Coder-7B-Instruct directory and `BACH_GPU_PYTHON` to the existing
+CUDA-capable Transformers environment. The model runner loads local weights
+directly and starts no inference server. Use GPU indices 0–3 in the authorized
+GPU environment.
+
+```bash
+"$BACH_GPU_PYTHON" scripts/research_bach/local_auditor.py --model-dir "$BACH_MODEL_DIR" --packet results/research_bach/attribution_reproduction_v1/semantic/annotation_packets/development.json --out results/research_bach/attribution_reproduction_v1/inference
+"$BACH_GPU_PYTHON" scripts/research_bach/local_auditor.py --model-dir "$BACH_MODEL_DIR" --packet results/research_bach/attribution_reproduction_v1/reference_panel/annotation_packets/development.json --out results/research_bach/attribution_reproduction_v1/paired_inference --paired-greedy
+.venv/bin/python scripts/research_bach/inference_results.py --inference results/research_bach/attribution_reproduction_v1/inference --dataset results/research_bach/attribution_reproduction_v1/semantic --out results/research_bach/attribution_reproduction_v1/model_results.json
+CUDA_VISIBLE_DEVICES=0 "$BACH_GPU_PYTHON" scripts/research_bach/procedure_lab.py --model-dir "$BACH_MODEL_DIR" --identity results/research_bach/attribution_reproduction_v1/inference/model_identity.json --feedback results/research_bach/attribution_reproduction_v1/model_results.json --packet results/research_bach/attribution_reproduction_v1/reference_panel/annotation_packets/development.json --labels results/research_bach/attribution_reproduction_v1/reference_panel/reference_labels.json --out results/research_bach/attribution_reproduction_v1/procedure_lab
+python3 scripts/research_bach/package_v2.py --validate results/research_bach/attribution_valid_20261210_v1/CHATGPT_BACH_ATTRIBUTION_VALID_RESEARCH_REVIEW.zip
+```
+
+The target qualification requirements above remain specific to ec-t1.
+
+## Variance-aware archived campaign
+
+Use the existing locally approved checkpoint and the CUDA-capable Python
+environment referenced above. Provide a fresh output directory for each
+subcommand. The exact interval, calibration and prediction tests run without
+a model.
+
+```bash
+mkdir -p results/research_bach/variance_reproduction_v1
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m multi_agent.research_bach.variance_sim --out results/research_bach/variance_reproduction_v1/math
+.venv/bin/python scripts/research_bach/variance_data.py --prior results/research_bach/attribution_valid_20261210_v1 --out results/research_bach/variance_reproduction_v1/evidence
+.venv/bin/python -m multi_agent.research_bach.multi_domain --out results/research_bach/variance_reproduction_v1/multi_domain
+"$BACH_GPU_PYTHON" scripts/research_bach/local_auditor.py --model-dir "$BACH_MODEL_DIR" --packet results/research_bach/variance_reproduction_v1/evidence/diagnostic.json --out results/research_bach/variance_reproduction_v1/diagnostic --v3 diagnostic
+"$BACH_GPU_PYTHON" scripts/research_bach/local_auditor.py --model-dir "$BACH_MODEL_DIR" --packet results/research_bach/variance_reproduction_v1/evidence/comparison.json --out results/research_bach/variance_reproduction_v1/comparison --v3 comparison
+"$BACH_GPU_PYTHON" scripts/research_bach/local_auditor.py --model-dir "$BACH_MODEL_DIR" --packet results/research_bach/variance_reproduction_v1/multi_domain/packet.json --out results/research_bach/variance_reproduction_v1/transfer --v3 transfer
+.venv/bin/python scripts/research_bach/variance_results.py --root results/research_bach/variance_reproduction_v1
+.venv/bin/python -m pytest tests/test_bach_variance_aware.py tests/test_bach_verification.py tests/test_research_bach.py -q
+python3 scripts/research_bach/package_v3.py --validate results/research_bach/variance_aware_20261210_v1/CHATGPT_BACH_VARIANCE_AWARE_MULTI_DOMAIN_REVIEW.zip
+```
+
+The issued reviewer ZIP can be rebuilt with
+`.venv/bin/python scripts/research_bach/package_v3.py --package results/research_bach/variance_aware_20261210_v1`.
+The run artifacts include a no-go decision for further procedural learning
+while independent semantic labels are pending.
+
+## Gray-box observability campaign
+
+All scripts live in `scripts/research_bach/graybox_steps/`. Each one creates a fresh campaign
+directory and refuses to overwrite an existing one. Each one refuses to start, and never stops
+anything, if the harness2-qwen servers (ports 8200–8203) or other GPU jobs are running.
+
+**1. Reproduce on archived executions.** No target executions; four GPUs; about 10 minutes.
+
+```bash
+CAMPAIGN=graybox_repro_v1 bash scripts/research_bach/graybox_steps/01_reproduce_archived.sh
+```
+
+**2. Collect new replicate sets.** This is a REAL target execution and is BLOCKED until the PI
+authorizes it. It needs:
+- the Phase 2 `candidate_qualification` approval;
+- a PI-written `results/research_bach/approvals/graybox_new_collection.json`.
+
+It reuses the approved Phase 2 harness and fixed fin-t1 conditions (Qwen3-32B, TP = 4) and writes
+`Q2_v1-rep4…`.
+
+```bash
+RUNS=2 RUN_REAL=YES bash scripts/research_bach/graybox_steps/02_collect_new_replicates.sh
+```
+
+**3. Analyze with the new replicates.** This creates a new campaign that registers them as
+TEST_EXEC.
+
+```bash
+EXTRA=4,5 CAMPAIGN=graybox_newreps_v1 bash scripts/research_bach/graybox_steps/03_analyze_with_new_replicates.sh
+```
+
+**Running steps individually:**
+`.venv/bin/python -m multi_agent.research_bach.graybox {export|access|stat|llm|a4|sim|analyze|figures|synthesize|package|validate}`.
+Set `BACH_GRAYBOX_CAMPAIGN` to a fresh id and `BACH_TMP_ROOT` to a short directory, because vLLM
+IPC paths must stay under 107 characters.
+
+**Standalone archive check:**
+`python3 scripts/research_bach/validate_graybox_archive.py <zip>`.
+
+
+---
+
+## Update 2026-12-11 — cross-task campaign `crosstask_20261211_v1` (u4)
+
+Cross-task campaign step scripts: scripts/research_bach/crosstask_steps/01_cpu_recovery_and_math.sh, 02_gpu_measurement.sh (GPUS=any subset, MODEL30=1 optional), 03_gpu_learning.sh (GPUS, RESET_GPU), 04_evaluate_and_package.sh. Set BACH_CROSSTASK_CAMPAIGN to a new id to reproduce without touching crosstask_20261211_v1. None of these scripts launch target executions.
